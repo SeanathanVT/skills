@@ -15,6 +15,8 @@ Run `git status` and `git log` first; never assume state. Default scope: `git me
 
 List changed files. Add in-scope docs: README*, CHANGELOG, ROADMAP, CONTRIBUTING, AGENTS.md, CLAUDE.md, docs/, help text, example configs, and any file that mentions a changed identifier, flag, env var, or path (grep them). Read the project's conventions: CONTRIBUTING, linter configs, CI workflows, sibling files.
 
+**Coverage ledger.** Before reviewing, write the ledger to a scratch file: one row per file in scope, and per function for changed code, with the columns `item | check done | evidence | result`. Fill a row only after doing its check. A row without evidence stays `not checked`. The review is done when every row has evidence, or is marked `not checked` with a reason, not when enough findings have turned up. Do not sample, and do not shorten the scope to save time or tokens.
+
 ## 3. Tools
 
 Run the project's own lint, format, and test commands first (CI config, Makefile, Taskfile, package scripts, pre-commit). Then fill gaps per [checklist.md](checklist.md#tools), always including a cyclomatic complexity tool. Missing tool: install it in a container; on a host, or if unsure, ask first.
@@ -35,8 +37,9 @@ The report is exactly:
    Severity is `bug`, `cleanup`, or `nit`. Evidence is a command output, a quoted line, or a source URL.
 3. **Decisions needed**: findings with more than one valid fix, each with options.
 4. **Pre-existing / out of scope**: issues not introduced by this change.
-5. **Tools**: what ran, and what could not run and why.
-6. "Which items should I apply?"
+5. **Coverage**: rows checked out of the total, the path of the ledger, and every `not checked` row with its reason.
+6. **Tools**: what ran, and what could not run and why.
+7. "Which items should I apply?"
 
 ## 6. Fix loop
 
