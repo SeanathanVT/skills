@@ -15,7 +15,7 @@ Run `git status` and `git log` first; never assume state. Default scope: `git me
 
 List changed files. Add in-scope docs: README*, CHANGELOG, ROADMAP, CONTRIBUTING, AGENTS.md, CLAUDE.md, docs/, help text, example configs, and any file that mentions a changed identifier, flag, env var, or path (grep them). Read the project's conventions: CONTRIBUTING, linter configs, CI workflows, sibling files.
 
-**Coverage ledger.** Before reviewing, write the ledger to a scratch file: one row per file in scope, and per function for changed code, with the columns `item | check done | evidence | result`. Fill a row only after doing its check. A row without evidence stays `not checked`. The review is done when every row has evidence, or is marked `not checked` with a reason, not when enough findings have turned up. Do not sample, and do not shorten the scope to save time or tokens.
+**Coverage ledger.** Before reviewing, write the ledger to a scratch file outside the repo or git-ignored: one row per file in scope, and per function for changed code, with the columns `item | check done | evidence | result`. Fill a row only after doing its check. A row without evidence stays `not checked`. The review is done when every row has evidence, or is marked `not checked` with a reason, not when enough findings have turned up. Do not sample, and do not shorten the scope to save time or tokens.
 
 ## 3. Tools
 
@@ -43,7 +43,7 @@ The report is exactly:
 
 ## 6. Fix loop
 
-Apply only approved items, in the project's style. Re-run steps 3 and 4 on everything the fixes touched. Repeat until there are no findings. Then `git add` the changes and print a commit message in the project's convention (Conventional Commits if none), with any attribution trailer the user or harness requires. Commit or push only if the user asks.
+Apply only approved items, in the project's style. Reset the ledger rows of every file a fix touched to `not checked`, add rows for new files and functions, and re-run steps 3 and 4 on them. Repeat until there are no findings and the ledger is done. Then `git add` the changes and print a commit message in the project's convention (Conventional Commits if none), with any attribution trailer the user or harness requires. Commit or push only if the user asks.
 
 ## Red flags
 
@@ -53,4 +53,5 @@ Apply only approved items, in the project's style. Re-run steps 3 and 4 on every
 | "Code reads fine, skip the complexity tool" | Run it. CC > 10 is a reported finding. |
 | "That's best practice" (from memory) | Cite a current official source or drop it. |
 | "Docs probably still match" | Grep every changed identifier across all docs. |
+| "I have enough findings" | Findings are not the finish line. Every row needs a result. |
 | "Lots of nits make a thorough review" | Report nits only if few; signal over volume. |
