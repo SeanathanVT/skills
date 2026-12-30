@@ -1,6 +1,6 @@
 # pre-pr-review
 
-An agent skill for the last pass before opening a PR. It reviews the branch's changes, reports verified findings, waits for approval, then fixes, re-reviews until clean, and stages the result with a drafted commit message. It commits only if you ask, and project or user rules override its defaults.
+An agent skill for the last pass before opening a PR. It tracks every file in scope in a coverage ledger, reports verified findings and anything left unchecked, waits for approval, then fixes, re-reviews until clean, and stages the result with a drafted commit message. It commits only if you ask, and project or user rules override its defaults.
 
 ## Checks
 
