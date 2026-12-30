@@ -15,7 +15,7 @@ Run `git status` and `git log` first; never assume state. Default scope: `git me
 
 List changed files. Add in-scope docs: README*, CHANGELOG, ROADMAP, CONTRIBUTING, AGENTS.md, CLAUDE.md, docs/, help text, example configs, and any file that mentions a changed identifier, flag, env var, or path (grep them). Read the project's conventions: CONTRIBUTING, linter configs, CI workflows, sibling files.
 
-**Coverage ledger.** Before reviewing, write the ledger to a scratch file outside the repo or git-ignored: one row per file in scope, and per function for changed code, with the columns `item | check done | evidence | result`. Fill a row only after doing its check. A row without evidence stays `not checked`. The review is done when every row has evidence, or is marked `not checked` with a reason, not when enough findings have turned up. Do not sample, and do not shorten the scope to save time or tokens.
+**Coverage ledger.** Before reviewing, write the ledger to a scratch file outside the repo or git-ignored: one row per file in scope, and per function for changed code, with the columns `item | check done | evidence | result`. Fill a row only after doing its check. For a function, that means trying every input it takes (argument, setting, file field) as empty, zero, negative, the wrong type, and with special characters, and naming the values tried in `check done`. A row without evidence stays `not checked`. The review is done when every row has evidence, or is marked `not checked` with a reason, not when enough findings have turned up. Do not sample, and do not shorten the scope to save time or tokens.
 
 ## 3. Tools
 
